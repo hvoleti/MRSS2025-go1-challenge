@@ -104,3 +104,11 @@ def track_ang_vel_z_world_exp(
     asset = env.scene[asset_cfg.name]
     ang_vel_error = torch.square(env.command_manager.get_command(command_name)[:, 2] - asset.data.root_ang_vel_w[:, 2])
     return torch.exp(-ang_vel_error / std**2)
+    
+def base_height_reward(env, std:float, target_height: float = 0.30, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")
+) -> torch.Tensor:
+    base_height = env.scene[asset_cfg.name].data.root_pos_w[:, 2]
+    height_error = torch.square(base_height - target_height)
+    return torch.exp(-height_error / std**2)
+
+

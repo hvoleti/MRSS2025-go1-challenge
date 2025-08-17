@@ -20,7 +20,7 @@ Reference:
 import gymnasium as gym
 
 from . import agents
-
+from .mdp import base_height_reward
 ##
 # Register Gym environments.
 ##

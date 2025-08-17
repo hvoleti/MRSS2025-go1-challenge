@@ -21,7 +21,7 @@ parser.add_argument("--video_length", type=int, default=200, help="Length of the
 parser.add_argument(
     "--disable_fabric", action="store_true", default=False, help="Disable fabric and use USD I/O operations."
 )
-parser.add_argument("--num_envs", type=int, default=None, help="Number of environments to simulate.")
+parser.add_argument("--num_envs", type=int, default=10, help="Number of environments to simulate.")
 parser.add_argument("--task", type=str, default="MRSS-Velocity-Go1-Play-v0", help="Name of the task.")
 parser.add_argument(
     "--use_pretrained_checkpoint", action="store_true", help="Use the pre-trained checkpoint from Nucleus."

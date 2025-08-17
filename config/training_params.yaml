@@ -1,7 +1,7 @@
 task: MRSS-Velocity-Go1-v0  # Name of the task.
 
 headless: true  # Run simulation without rendering a GUI (faster, better for training on servers)
-max_iterations: 500  # Adjust this to train for longer: 1.5k should give you a working policy for rough terrain
+max_iterations: 2000  # Adjust this to train for longer: 1.5k should give you a working policy for rough terrain
 
 seed: 1 # Performance should be somewhat consistent across seeds
 
@@ -10,7 +10,7 @@ video_length: 10  # Length of the recorded video (in steps).
 video_interval: 10  # Interval between video recordings (in steps).
 
 run_name: go1_locomotion  # Run name suffix to the log directory.
-resume: false  # Whether to resume from a checkpoint.
+resume: false # Whether to resume from a checkpoint.
 #load_run: LOAD_RUN   # Name of the run folder to resume from.
 #checkpoint: CHECKPOINT  # Checkpoint file to resume from.
 logger: wandb  # Logger module to use. {neptune, wandb, tensorboard}
@@ -18,7 +18,7 @@ log_project_name: MRSS25  # Name of the logging project when using wandb or nept
 
 env:
   scene:
-    num_envs: 1  # Number of environments to generate terrain for and run in parallel.
+    num_envs: 4096 # Number of environments to generate terrain for and run in parallel.
 
     terrain:
       max_init_terrain_level: 5  # Maximum initial difficulty level of terrains for curriculum learning
@@ -35,7 +35,7 @@ env:
         # See the different possible terrains here https://isaac-sim.github.io/IsaacLab/main/source/api/lab/isaaclab.terrains.html#terrain-generator
         sub_terrains:
           flat: 
-            proportion: 1.0
+            proportion: 0.5
 
           pyramid_stairs:
             proportion: 0.0
@@ -47,7 +47,7 @@ env:
             proportion: 0.0
 
           random_rough: 
-            proportion: 0.0
+            proportion: 0.5
 
           pyramid_slope: 
             proportion: 0.0

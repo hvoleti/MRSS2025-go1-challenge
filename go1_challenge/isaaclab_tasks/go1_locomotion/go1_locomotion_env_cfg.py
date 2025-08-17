@@ -31,6 +31,8 @@ from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR, ISAACLAB_NUCLEUS_DIR
 from isaaclab.utils.noise import AdditiveUniformNoiseCfg as Unoise
 
 import isaaclab_tasks.manager_based.locomotion.velocity.mdp as mdp
+from .mdp.rewards import base_height_reward
+
 
 ##
 # Pre-defined configs
@@ -347,7 +349,13 @@ class RewardsCfg:
     # -- optional penalties
     flat_orientation_l2 = RewTerm(func=mdp.flat_orientation_l2, weight=0.0)
     dof_pos_limits = RewTerm(func=mdp.joint_pos_limits, weight=0.0)
-
+    base_height_reward = RewTerm(func=base_height_reward, weight=1.0, 
+                              params={
+           "std": 0.03,
+           "target_height": 0.28
+      }
+    )
+                               
 
 @configclass
 class TerminationsCfg:
